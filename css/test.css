@@ -1,0 +1,300 @@
+/* 3. Updated `css/styles.css` * Fixed `.home-page .content-wrapper` so the home page centers cleanly with `max-width: 900px`. * Fixed the mobile `h1` font-size (`2rem` instead of `5rem` so it doesn't overflow narrow phone screens).
+ * Fixed comma-grouped selectors (`.project-details h3, .project-details p`) so global paragraph margins aren't wiped out.
+ * Added `padding-bottom: 70px` to `body` and padding inside `footer` so the fixed footer never covers your bottom content. * Added button hover transitions and clean spacing for the contact buttons and skills list. ```css
+    /* Site Colors from colorhunt.co 
+Devonshire warm gray: #F5EFE7
+Coffeefoam: #D8C4B6
+Queen blue: #4F709C
+Delft blue: #213555
+*/
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        min-height: 100%;
+    }
+
+    body {
+        font-family: 'Open Sans', sans-serif;
+        line-height: 1.6;
+        padding: 0 0 70px 0;
+        margin: 0;
+        color: #212529;
+    }
+
+    h1 {
+        font-family: 'Libre Baskerville', serif;
+        font-size: 2.5rem;
+        color: #213555;
+        margin-top: 0;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        font-weight: 400;
+    }
+
+    .resume h2 {
+        font-family: 'Libre Baskerville', serif;
+        font-style: italic;
+        font-size: 1.5rem;
+        color: #4F709C;
+        letter-spacing: 0.15em;
+    }
+
+    a {
+        color: #4F709C;
+    }
+
+    a:hover {
+        color: #213555;
+        text-decoration: none;
+    }
+
+    footer a {
+        color: #D8C4B6;
+    }
+
+    footer a:hover {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .btn {
+        background: #213555;
+        color: #f6f6f6;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 1rem;
+        display: inline-block;
+        padding: 10px 14px;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        border-radius: 4px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+        background: #4F709C;
+        color: #ffffff;
+    }
+
+    /* Home Page Styles
+------------------------------------*/
+    .home-page {
+        background: url(../images/bg-home-office-studio.jpg) no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .home-page .content-wrapper,
+    .resume .content-wrapper {
+        margin: 0 auto;
+        padding: 30px;
+        max-width: 900px;
+        width: 100%;
+    }
+
+    .content-bg {
+        background: rgb(255 255 255 / 0.92);
+        padding: 35px;
+        border-radius: 6px;
+    }
+
+    .summary-text {
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .contact-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px dashed #d3d4d6;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    @media screen and (max-width: 650px) {
+
+        .home-page .content-wrapper,
+        .resume .content-wrapper {
+            padding: 15px;
+        }
+
+        .content-bg {
+            padding: 20px;
+        }
+    }
+
+    /* Resume Section
+------------------------------------*/
+    .resume {
+        background: #F5EFE7;
+    }
+
+    .resume header::before {
+        background: url(../images/bg-home-office-studio.jpg) center;
+        background-size: cover;
+        content: "";
+        display: block;
+        height: 300px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+    }
+
+    .resume-section {
+        margin-bottom: 50px;
+    }
+
+    .resume-section h2 {
+        border-bottom: 2px dashed #d3d4d6;
+        padding-bottom: 8px;
+    }
+
+    .skills-list {
+        padding-left: 20px;
+    }
+
+    .skills-list li {
+        margin-bottom: 8px;
+    }
+
+    .download-link {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        font-size: 0.95rem;
+        z-index: 100;
+    }
+
+    @media screen and (max-width: 1200px) {
+        .download-link {
+            position: static;
+            display: block;
+            text-align: center;
+            border-radius: 0;
+        }
+    }
+
+    @media screen and (max-width: 500px) {
+        .resume header::before {
+            height: 180px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2, .resume h2 {
+            font-size: 1.25rem;
+        }
+    }
+
+    /* Projects
+------------------------------------*/
+    .project-item {
+        margin: 30px 0;
+    }
+
+    .project-item img {
+        width: 300px;
+        height: auto;
+        border-radius: 4px;
+        border: 1px solid #d3d4d6;
+    }
+
+    .project-details h3,
+    .project-details p {
+        margin-top: 0;
+    }
+
+    @media screen and (min-width: 860px) {
+        .project-item {
+            display: flow-root;
+        }
+
+        .project-item img {
+            float: left;
+            margin-right: 20px;
+        }
+    }
+
+    @media screen and (min-width: 650px) and (max-width: 859px) {
+        .project-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 20px;
+        }
+
+        .project-item img {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    }
+
+    @media screen and (max-width: 649px) {
+        .project-item img {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+    }
+
+    /* Work Experience
+------------------------------------*/
+    .work-item {
+        margin: 30px 0;
+    }
+
+    .work-details h3,
+    .work-details p {
+        margin-top: 0;
+    }
+
+    @media screen and (min-width: 860px) {
+        .work-item {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            column-gap: 20px;
+        }
+
+        .work-summary p:first-child {
+            margin-top: 0;
+        }
+    }
+
+    /* Education
+------------------------------------*/
+    .education-item {
+        margin: 30px 0;
+    }
+
+    .education-item h3 {
+        margin-bottom: 5px;
+    }
+
+    .education-item p {
+        margin: 0 0 4px 0;
+    }
+
+    /* Footer
+------------------------------------*/
+    footer {
+        background: #213555;
+        color: #d3d4d6;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        padding: 12px 15px;
+        text-align: center;
+        z-index: 90;
+    }
