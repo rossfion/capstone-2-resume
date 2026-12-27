@@ -21,7 +21,7 @@ A responsive multi-page personal portfolio and resume website built purely with 
 
 🛠️ Built With
 
-• HTML5 – Semantic landmarks (<header>, <main>, <section>, <footer>) and accessible alt attributes.
+• HTML5 – Semantic landmarks (header, main, section, footer) and accessible alt attributes.
 • CSS3 – Custom properties/palette, Flexbox, CSS Grid, media queries, and Google Fonts (Libre Baskerville & Open Sans).
 
 🚀 How to View Locally
